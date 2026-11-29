@@ -45,8 +45,9 @@ What gets deployed:
 |---|---|---|
 | `WEKAN_DB` | `ferretdb` | Baked in the image; starts the bundled FerretDB (SQLite) in-container |
 | `WRITABLE_PATH` | `/data` | Baked in the image; database + attachments on the volume |
+| `WITH_API` | `true` | Baked in the image; enables the REST API and board/card exports |
 | `ROOT_URL` | _(derived at boot)_ | Derived from the live `RAILWAY_PUBLIC_DOMAIN` on every boot |
 | `PORT` | _(injected by Railway)_ | The app listens on the injected port |
 | `MAIL_URL` | _(unset)_ | Optional SMTP for verification/reset emails; signup works without it |
 
-Baked internals: `WEKAN_DB=ferretdb`, `WRITABLE_PATH=/data`, Node heap auto-sized from the container limit.
+Baked internals: `WEKAN_DB=ferretdb`, `WRITABLE_PATH=/data`, `WITH_API=true`, Node heap auto-sized from the container limit.

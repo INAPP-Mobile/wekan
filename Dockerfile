@@ -37,6 +37,10 @@
 # - USER root: Railway mounts persistent volumes root-owned; the
 #   upstream image runs as uid 999 (wekan) and would EACCES writing
 #   to /data. The wrapper runs as root, as the skill prescribes.
+# - WITH_API=true enables the REST API (and board/card exports to
+#   PDF/Excel/JSON/CSV, which are downloads from /api/...). The API is
+#   OFF by default upstream — without it every /api/* call answers
+#   "WeKan API is disabled" (proven 2026-11-29, first e2e run).
 # - First-run: the first account registered in the UI becomes the
 #   admin (standard WeKan behavior); signup completes without SMTP —
 #   the verification email is best-effort since v13.x (a mail failure
@@ -64,7 +68,8 @@ COPY --from=wekanteam/wekan@sha256:4dbefe696a704de4f4fe3e5fb518668086fb4aa982cb8
 RUN ln -s /usr/local/bin/node /usr/local/bin/nodejs
 
 ENV WEKAN_DB=ferretdb \
-    WRITABLE_PATH=/data
+    WRITABLE_PATH=/data \
+    WITH_API=true
 
 COPY entrypoint.sh /railway-entrypoint.sh
 RUN chmod +x /railway-entrypoint.sh

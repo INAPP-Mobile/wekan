@@ -43,12 +43,13 @@ Register the first account (it becomes admin), create a board, add lists and car
 |---|---|---|
 | `WEKAN_DB` | `ferretdb` (baked) | Database backend. `ferretdb` starts the bundled FerretDB v1 (SQLite) in-container; `mongodb` uses an external `MONGO_URL` instead. |
 | `WRITABLE_PATH` | `/data` (baked) | Data directory: database at `/data/files/db`, attachments and avatars under `/data/files`. The Railway volume is mounted here. |
+| `WITH_API` | `true` (baked) | Enables the REST API and board/card exports (PDF/Excel/JSON/CSV). Off by default upstream. |
 | `ROOT_URL` | _(derived at boot)_ | Meteor's public URL, derived from the live `RAILWAY_PUBLIC_DOMAIN` on every boot. Do not set it by hand. |
 | `PORT` | _(injected by Railway)_ | The app listens on the injected port (upstream entrypoint binds `$PORT`, default 8080). |
 | `MAIL_URL` | _(unset)_ | SMTP URL for verification/password-reset emails (e.g. `smtp://user:pass@smtp.example.com:587`). Unset is fine: signup completes without SMTP — the verification email is best-effort and a mail failure no longer blocks registration. |
 | `MONGO_URL` / `MONGO_OPLOG_URL` | _(unset)_ | Only for `WEKAN_DB=mongodb` (external MongoDB instead of the bundled FerretDB). Not used by this template. |
 
-Baked internals: `WEKAN_DB=ferretdb`, `WRITABLE_PATH=/data`, Node heap auto-sized from the container limit by the upstream entrypoint.
+Baked internals: `WEKAN_DB=ferretdb`, `WRITABLE_PATH=/data`, `WITH_API=true`, Node heap auto-sized from the container limit by the upstream entrypoint.
 
 ### Deployment Dependencies
 
