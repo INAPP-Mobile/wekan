@@ -48,12 +48,15 @@ FROM alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e8
 
 USER root
 
-# Same runtime libraries the upstream musl root ships (musl, the C++
-# runtime node's native modules need, CA certs, tzdata), plus curl for
-# in-container debugging. No package manager is left installed in the
+# Same runtime libraries the upstream musl root ships (musl, libatomic,
+# the C++ runtime node's native modules need, CA certs, tzdata), plus
+# curl for in-container debugging. Node links libatomic.so.1 — without
+# the libatomic package the bundle's node dies at startup with
+# "Error loading shared library libatomic.so.1" (proven 2026-11-29,
+# first e2e deploy). No package manager is left installed in the
 # upstream image; this wrapper keeps apk out of the final layer too by
 # installing at build time only.
-RUN apk add --no-cache ca-certificates libgcc libstdc++ tzdata curl
+RUN apk add --no-cache ca-certificates libatomic libgcc libstdc++ tzdata curl
 
 # Pinned upstream image (v13.36, manifest-list digest above).
 COPY --from=wekanteam/wekan@sha256:4dbefe696a704de4f4fe3e5fb518668086fb4aa982cb80e6fc50393baf80b800 /build /build
