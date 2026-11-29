@@ -47,7 +47,8 @@
 #   no longer 500s registration). Registration can be closed from the
 #   Admin Panel once the admin exists.
 # - No Docker HEALTHCHECK: rely on Railway's external healthcheckPath
-#   (/sign-in — the login page, 200 unauthenticated; / 302s to it).
+#   ("/" — the app shell, 200 unauthenticated; the API rejects the
+#   hyphenated "/sign-in" as invalid input, proven 2026-11-29).
 FROM alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
 
 USER root

@@ -57,4 +57,4 @@ Baked internals: `WEKAN_DB=ferretdb`, `WRITABLE_PATH=/data`, `WITH_API=true`, No
 - Runtime: WeKan v13.36 (Meteor/Node) + bundled FerretDB v1 (SQLite).
 - Port: Railway's injected `PORT`, honored on every boot (default 8080).
 - Persistence: one Railway volume at `/data`.
-- Healthcheck: `/sign-in` (unauthenticated 200 when the app is ready; first boot takes a few minutes while FerretDB initializes and Meteor builds its indexes).
+- Healthcheck: `/` (unauthenticated 200 when the app is ready; first boot takes a few minutes while FerretDB initializes and Meteor builds its indexes).

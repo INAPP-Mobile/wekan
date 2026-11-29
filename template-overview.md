@@ -39,7 +39,7 @@ What gets deployed:
 | Plan | Hobby; one service |
 | Port | Railway's injected `PORT`, honored on every boot (default 8080) |
 | Persistence | One Railway volume at `/data` |
-| Healthcheck | `/sign-in` (unauthenticated 200 when the app is ready) |
+| Healthcheck | `/` (unauthenticated 200 when the app is ready) |
 
 | Variable | Value | Notes |
 |---|---|---|
