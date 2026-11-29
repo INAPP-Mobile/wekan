@@ -1,6 +1,6 @@
 # WeKan
 
-[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/wekan?utm_campaign=wekan)
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.com/deploy/wekan-2?utm_campaign=wekan)
 
 ![WeKan board views](assets/wekan-board-views.png)
 
